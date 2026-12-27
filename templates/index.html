@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>OTS WhatsApp Sender</title>
+<style>
+/* ============================================================
+   OTS WhatsApp Sender — Dashboard (Aurora Teal edition)
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --primary:#0d9488;
+  --primary-2:#14b8a6;
+  --secondary:#7c3aed;
+  --accent:#f59e0b;
+  --cyan:#0891b2;
+  --ok:#16a34a;
+  --err:#e11d48;
+  --bg:#f4f7fb;
+  --surface:rgba(255,255,255,.86);
+  --surface-solid:#ffffff;
+  --text:#0b1220;
+  --muted:#64748b;
+  --border:rgba(11,18,32,.09);
+  --primary-soft:rgba(13,148,136,.10);
+  --shadow:0 10px 30px rgba(11,18,32,.08);
+  --shadow-lg:0 24px 60px rgba(11,18,32,.14);
+  --radius:18px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --primary:#2dd4bf;
+  --primary-2:#5eead4;
+  --secondary:#a78bfa;
+  --accent:#fbbf24;
+  --cyan:#22d3ee;
+  --ok:#4ade80;
+  --err:#fb7185;
+  --bg:#060a12;
+  --surface:rgba(17,24,39,.78);
+  --surface-solid:#111827;
+  --text:#e8eefb;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,.10);
+  --primary-soft:rgba(45,212,191,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Devanagari",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+}
+[hidden]{display:none!important}
+button{font-family:inherit}
+a{color:inherit}
+
+/* ---------- Background aurora + particles ---------- */
+.bg-layer{position:fixed;inset:0;z-index:-3;overflow:hidden;background:var(--bg)}
+.aurora{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;will-change:transform;animation:drift 24s ease-in-out infinite alternate}
+.a1{width:54vw;height:54vw;left:-12vw;top:-16vw;background:radial-gradient(circle at 30% 30%,rgba(13,148,136,.55),transparent 62%)}
+.a2{width:48vw;height:48vw;right:-14vw;top:4vh;background:radial-gradient(circle at 60% 40%,rgba(124,58,237,.45),transparent 62%);animation-delay:-8s}
+.a3{width:58vw;height:58vw;left:16vw;bottom:-24vw;background:radial-gradient(circle at 50% 50%,rgba(245,158,11,.34),transparent 62%);animation-delay:-15s}
+html[data-theme="dark"] .aurora{opacity:.42}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(4vw,3vh,0) scale(1.08)}
+  100%{transform:translate3d(-3vw,-2vh,0) scale(.96)}
+}
+.particles{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.particle{position:absolute;bottom:-12px;border-radius:50%;filter:blur(.3px);animation:floatUp linear infinite}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(-112vh) translateX(var(--drift,12px));opacity:0}
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:11px 18px;
+  background:var(--surface);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  animation:glowPulse 2.6s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 8px 22px rgba(13,148,136,.30)}
+  50%{box-shadow:0 8px 36px rgba(124,58,237,.48)}
+}
+.brand-txt{min-width:0}
+.brand-title{
+  font-size:16px;font-weight:800;line-height:1.15;
+  background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent),var(--primary));
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hue 7s linear infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@keyframes hue{to{background-position:220% 0}}
+.brand-sub{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.api-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.05em;
+  border:1px solid var(--border);background:var(--surface-solid);color:var(--muted);
+  transition:all .25s;
+}
+.api-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s ease-out infinite}
+.api-badge.warn .dot{background:var(--accent);animation:none}
+.api-badge.warn{color:var(--accent);border-color:rgba(245,158,11,.35)}
+@keyframes pulseDot{
+  0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}
+  70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--surface-solid);color:var(--text);
+  cursor:pointer;text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:transform .18s,border-color .18s,color .18s,box-shadow .18s;
+  --ripple:rgba(13,148,136,.20);
+}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--primary);color:var(--primary);box-shadow:0 8px 20px rgba(13,148,136,.18)}
+.user-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 11px 5px 5px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-solid);
+}
+.avatar{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;flex:none;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+.uname{font-size:13px;font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-form{margin:0}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:18px 16px 70px}
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;
+}
+.step{
+  position:relative;overflow:hidden;
+  padding:12px 13px;border-radius:14px;
+  border:1px solid var(--border);background:var(--surface);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+  transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;
+}
+.step::before{
+  content:"";position:absolute;top:0;left:0;height:3px;width:0;border-radius:0 0 3px 0;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  transition:width .55s cubic-bezier(.2,.8,.2,1);
+}
+.step.done::before,.step.active::before{width:100%}
+.step.active{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft),0 14px 34px rgba(13,148,136,.18);transform:translateY(-2px)}
+.step.done{border-color:rgba(22,163,74,.35)}
+.step-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.step-num{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:grid;place-items:center;position:relative;
+  font-size:12px;font-weight:800;
+  background:var(--primary-soft);color:var(--primary);
+  border:1px solid var(--border);
+  transition:all .35s;
+}
+.step-num .num-txt{transition:opacity .2s,transform .2s}
+.step.done .step-num{background:linear-gradient(135deg,var(--ok),#22c55e);color:#fff;border-color:transparent}
+.step.done .step-num .num-txt{opacity:0;transform:scale(.5)}
+.step.done .step-num::after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:13px;font-weight:800;
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+}
+.step.active .step-num{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent;
+  box-shadow:0 0 0 4px var(--primary-soft),0 8px 20px rgba(13,148,136,.35);
+}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.step-label{font-size:13px;font-weight:800;line-height:1.2}
+.step-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--surface);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px;
+  animation:cardIn .55s cubic-bezier(.2,.85,.25,1) both;
+  transition:box-shadow .3s,border-color .3s;
+}
+.card:hover{box-shadow:var(--shadow-lg)}
+.col .card:nth-child(1){animation-delay:.05s}
+.col .card:nth-child(2){animation-delay:.12s}
+.col .card:nth-child(3){animation-delay:.19s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em}
+.hint{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.head-actions{display:flex;gap:8px;align-items:center;flex:none}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* ---------- Form controls ---------- */
+.field{
+  width:100%;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface-solid);color:var(--text);
+  font-size:14px;outline:none;font-family:inherit;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.field:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);transform:translateY(-1px)}
+textarea.field{resize:vertical;min-height:118px;line-height:1.65}
+.field.mini{padding:8px 11px;font-size:12.5px;border-radius:10px}
+select.field{appearance:none;cursor:pointer;padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ta-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.char-count{font-size:11.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- Buttons ---------- */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent;border-radius:12px;
+  padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;
+  background:var(--surface-solid);color:var(--text);
+  text-decoration:none;white-space:nowrap;
+  transition:transform .18s,box-shadow .18s,background .18s,opacity .18s,color .18s;
+  --ripple:rgba(255,255,255,.5);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn[disabled]{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+  box-shadow:0 10px 24px rgba(13,148,136,.28);
+}
+.btn-primary:hover{box-shadow:0 16px 34px rgba(13,148,136,.42)}
+.btn-danger{
+  background:linear-gradient(135deg,#ef4444,#e11d48);color:#fff;
+  box-shadow:0 10px 24px rgba(225,29,72,.28);
+}
+.btn-danger:hover{box-shadow:0 16px 34px rgba(225,29,72,.42)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--muted);--ripple:rgba(13,148,136,.18)}
+.btn-ghost:hover{color:var(--text);background:var(--primary-soft);border-color:var(--primary)}
+.btn-xs{padding:6px 11px;font-size:12px;border-radius:9px}
+.ripple{
+  position:absolute;border-radius:50%;background:var(--ripple,rgba(255,255,255,.45));
+  transform:scale(0);animation:rippleGo .62s ease-out forwards;pointer-events:none;
+}
+@keyframes rippleGo{to{transform:scale(3);opacity:0}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.actions .btn-primary{flex:1;min-width:170px}
+
+/* ---------- Dropzone ---------- */
+.dropzone{
+  border:2px dashed var(--border);border-radius:16px;
+  padding:26px 18px;text-align:center;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s,box-shadow .25s,background .25s;
+  background:linear-gradient(180deg,transparent,transparent);
+  outline:none;
+}
+.dropzone:hover,.dropzone:focus-visible,.dropzone.drag{
+  border-color:var(--primary);transform:translateY(-2px);
+  box-shadow:0 14px 34px rgba(13,148,136,.16);
+  background:linear-gradient(180deg,var(--primary-soft),transparent);
+}
+.dz-icon{font-size:34px;display:block;line-height:1;animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.dz-title{font-size:13.5px;font-weight:800;margin-top:8px}
+.dz-hint{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.dz-file{
+  margin-top:11px;font-size:12.5px;font-weight:800;color:var(--primary);
+  word-break:break-all;animation:slideUp .35s ease both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dropzone.loading{opacity:.75;pointer-events:none}
+.dropzone.loading .dz-icon{animation:spinIcon .9s linear infinite}
+@keyframes spinIcon{to{transform:rotate(360deg)}}
+.info-line{
+  margin-top:12px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.6;
+  padding:9px 11px;border-radius:11px;background:var(--primary-soft);border:1px solid var(--border);
+}
+.info-line b{color:var(--primary)}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.chip{
+  border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;
+  cursor:pointer;border:1px solid var(--border);
+  background:var(--surface-solid);color:var(--muted);
+  transition:transform .18s,background .18s,color .18s,border-color .18s,box-shadow .18s;
+}
+.chip:hover{
+  transform:scale(1.05);color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  box-shadow:0 8px 20px rgba(13,148,136,.30);
+}
+.chip:active{transform:scale(.98)}
+
+/* ---------- Placeholder order + preview ---------- */
+.ph-box,.prev-box{
+  margin-top:12px;padding:12px;border-radius:13px;
+  border:1px solid var(--border);background:var(--surface-solid);
+}
+.ph-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ph-list{display:flex;flex-wrap:wrap;gap:7px;font-family:var(--mono);font-size:12px}
+.ph{
+  padding:4px 9px;border-radius:8px;
+  background:var(--primary-soft);border:1px solid var(--border);
+  color:var(--text);animation:slideUp .25s ease both;
+}
+.ph b{color:var(--primary);font-weight:800}
+.wa-bubble{
+  background:#dcf8c6;color:#0b1220;
+  border-radius:14px 14px 14px 4px;
+  padding:12px 14px;font-size:13.5px;line-height:1.68;
+  white-space:pre-wrap;word-break:break-word;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  transition:background .35s,color .35s;
+  max-height:220px;overflow:auto;
+}
+html[data-theme="dark"] .wa-bubble{background:#005c4b;color:#e8eefb}
+.wa-bubble.empty{background:var(--primary-soft);color:var(--muted);font-style:italic}
+
+/* ---------- Progress ring + bar ---------- */
+.ring-wrap{position:relative;width:70px;height:70px;flex:none}
+.ring{transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .track{stroke:var(--primary-soft)}
+.ring .val{
+  stroke:url(#ringGrad);
+  stroke-dasharray:163.36;stroke-dashoffset:163.36;
+  transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1);
+}
+.ring-pct{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.progress{
+  height:12px;border-radius:999px;background:var(--primary-soft);
+  overflow:hidden;position:relative;margin:4px 0 14px;
+}
+.progress-fill{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#0d9488,#7c3aed,#f59e0b,#0d9488);
+  background-size:220% 100%;
+  animation:flow 2.1s linear infinite;
+  transition:width .55s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 16px rgba(13,148,136,.55);
+}
+@keyframes flow{to{background-position:220% 0}}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat{
+  background:var(--surface-solid);border:1px solid var(--border);
+  border-radius:14px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:2px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--primary)}
+.s-label{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.s-val{font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.s-total .s-val{color:var(--primary)}
+.s-sent .s-val{color:var(--ok)}
+.s-fail .s-val{color:var(--err)}
+.s-pct .s-val{color:var(--cyan)}
+.s-pct .s-val::after{content:"%";font-size:13px;margin-left:1px;opacity:.75}
+
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);
+  padding:9px 11px;border-radius:11px;background:var(--primary-soft);
+  border:1px solid var(--border);min-height:42px;
+}
+.meta-row .eta{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:800}
+
+/* ---------- Table ---------- */
+.search-wrap{flex:none;width:180px}
+.table-wrap{
+  max-height:320px;overflow:auto;
+  border:1px solid var(--border);border-radius:12px;background:var(--surface-solid);
+}
+.table-wrap table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+.table-wrap thead th{
+  position:sticky;top:0;z-index:2;
+  background:var(--surface-solid);
+  text-align:left;padding:9px 10px;font-weight:800;color:var(--muted);
+  border-bottom:1px solid var(--border);white-space:nowrap;
+  font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+}
+.table-wrap tbody td{
+  padding:8px 10px;border-bottom:1px solid var(--border);
+  white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;
+}
+.table-wrap tbody tr{transition:background .15s}
+.table-wrap tbody tr:hover td{background:var(--primary-soft)}
+.table-wrap tbody tr:last-child td{border-bottom:none}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+
+/* ---------- Logs ---------- */
+.log-filters{display:flex;gap:7px;flex:none}
+.fbtn{
+  border:1px solid var(--border);background:var(--surface-solid);color:var(--muted);
+  border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer;
+  transition:all .18s;display:inline-flex;gap:6px;align-items:center;
+}
+.fbtn b{font-variant-numeric:tabular-nums;opacity:.85}
+.fbtn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.fbtn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(13,148,136,.28)}
+.log-list{
+  max-height:380px;overflow:auto;
+  display:flex;flex-direction:column;gap:8px;padding-right:4px;
+}
+.log-item{
+  display:flex;gap:10px;padding:10px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface-solid);
+  animation:slideIn .3s cubic-bezier(.2,.85,.25,1) both;
+}
+.log-item.no-anim{animation:none}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.log-badge{
+  width:28px;height:28px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+}
+.log-ok{background:rgba(22,163,74,.14);color:var(--ok)}
+.log-fail{background:rgba(225,29,72,.14);color:var(--err)}
+.log-body{min-width:0;flex:1}
+.log-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.log-name{font-size:13px;font-weight:800}
+.log-meta{font-size:11.5px;color:var(--muted);font-weight:600;font-family:var(--mono)}
+.log-preview{
+  margin-top:6px;padding:7px 9px;border-radius:8px;
+  background:var(--primary-soft);border-left:3px solid var(--primary);
+  font-family:var(--mono);font-size:11.5px;line-height:1.55;
+  color:var(--muted);white-space:pre-wrap;word-break:break-word;
+  max-height:90px;overflow:auto;
+}
+.log-msg{margin-top:5px;font-size:11.5px;color:var(--muted);font-weight:600;word-break:break-word}
+
+/* ---------- Toasts ---------- */
+.toasts{
+  position:fixed;top:14px;right:14px;z-index:100;
+  display:flex;flex-direction:column;gap:10px;
+  pointer-events:none;max-width:min(380px,calc(100vw - 28px));
+}
+.toast{
+  pointer-events:auto;position:relative;overflow:hidden;
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px 14px;border-radius:13px;
+  background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-left:4px solid var(--cyan);
+  box-shadow:var(--shadow-lg);
+  animation:toastIn .35s cubic-bezier(.2,.9,.2,1) both;
+  font-size:13px;font-weight:600;
+}
+.toast.ok{border-left-color:var(--ok)}
+.toast.err{border-left-color:var(--err)}
+.toast.info{border-left-color:var(--cyan)}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(46px) scale(.96)}}
+.t-ico{
+  width:22px;height:22px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:12px;font-weight:900;
+  background:var(--primary-soft);color:var(--primary);
+}
+.toast.ok .t-ico{background:rgba(22,163,74,.16);color:var(--ok)}
+.toast.err .t-ico{background:rgba(225,29,72,.16);color:var(--err)}
+.t-msg{flex:1;line-height:1.45;word-break:break-word}
+.t-x{
+  border:none;background:transparent;color:var(--muted);
+  font-size:17px;line-height:1;cursor:pointer;padding:0 2px;
+  transition:color .18s,transform .18s;
+}
+.t-x:hover{color:var(--err);transform:scale(1.15)}
+.tbar{position:absolute;left:0;bottom:0;height:2px;background:var(--primary);animation:tbar 3.4s linear forwards}
+.toast.ok .tbar{background:var(--ok)}
+.toast.err .tbar{background:var(--err)}
+.toast.info .tbar{background:var(--cyan)}
+@keyframes tbar{from{width:100%}to{width:0}}
+
+/* ---------- Confirm modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(2,6,23,.55);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  display:grid;place-items:center;padding:18px;
+  animation:fadeIn .25s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(540px,100%);max-height:86vh;overflow:auto;
+  background:var(--surface-solid);border:1px solid var(--border);
+  border-radius:20px;padding:20px;box-shadow:var(--shadow-lg);
+  animation:modalIn .35s cubic-bezier(.2,.9,.25,1) both;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.modal .hint{margin-bottom:14px}
+.sum-row{
+  display:flex;justify-content:space-between;gap:14px;
+  padding:9px 0;border-bottom:1px dashed var(--border);font-size:13px;
+}
+.sum-row:last-child{border-bottom:none}
+.sum-label{color:var(--muted);font-weight:700;flex:none}
+.sum-value{font-weight:700;text-align:right;word-break:break-word}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- Confetti ---------- */
+.confetti-layer{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.confetti{
+  position:fixed;top:-24px;border-radius:2px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  85%{opacity:1}
+  100%{transform:translateY(112vh) rotate(760deg);opacity:0}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .uname{display:none}
+  .user-chip{padding:4px}
+  .brand-sub{display:none}
+  .top-actions{gap:6px}
+  .wrap{padding:14px 12px 60px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .row2{grid-template-columns:1fr}
+  .search-wrap{width:100%}
+  .card-head{flex-wrap:wrap}
+  .steps{grid-template-columns:1fr}
+  .api-badge span:last-child{display:none}
+  .api-badge{padding:7px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= BACKGROUND ================= -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </div>
+    <div class="brand-txt">
+      <div class="brand-title">OTS WhatsApp Sender</div>
+      <div class="brand-sub">Excel → Template → Broadcast</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="api-badge" id="apiBadge" title="WhatsApp API स्थिति">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="apiBadgeText">LIVE API</span>
+    </div>
+
+    <a class="icon-btn" href="/sample" title="Sample Excel डाउनलोड" aria-label="Sample Excel डाउनलोड">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </a>
+
+    <button class="icon-btn" id="themeBtn" type="button" title="थीम बदलें" aria-label="थीम बदलें"></button>
+
+    <div class="user-chip" title="{{ username }}">
+      <span class="avatar" aria-hidden="true">{{ username[:1]|upper }}</span>
+      <span class="uname">{{ username }}</span>
+    </div>
+
+    <form method="POST" action="/logout" class="logout-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="icon-btn" type="submit" title="लॉगआउट" aria-label="लॉगआउट">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="wrap">
+
+  <!-- Step indicator -->
+  <div class="steps" id="steps">
+    <div class="step" data-step="1">
+      <div class="step-head">
+        <span class="step-num"><span class="num-txt">1</span></span>
+        <span class="step-label">Excel अपलोड</span>
+      </div>
+      <div class="step-sub">.xlsx · .xls · .csv</div>
+    </div>
+    <div class="step" data-step="2">
+      <div class="step-head">
+        <span class="step-num"><span class="num-txt">2</span></span>
+        <span class="step-label">टेम्पलेट सेट करें</span>
+      </div>
+      <div class="step-sub">Placeholder + Preview</div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="step-head">
+        <span class="step-num"><span class="num-txt">3</span></span>
+        <span class="step-label">Send दबाएं</span>
+      </div>
+      <div class="step-sub">Broadcast शुरू करें</div>
+    </div>
+    <div class="step" data-step="4">
+      <div class="step-head">
+        <span class="step-num"><span class="num-txt">4</span></span>
+        <span class="step-label">प्रोग्रेस देखें</span>
+      </div>
+      <div class="step-sub">Live logs + CSV</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ============ LEFT COLUMN ============ -->
+    <section class="col">
+
+      <!-- Upload card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Excel अपलोड</h3>
+            <p class="hint">Consumer list वाली फ़ाइल चुनें</p>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0"
+             aria-label="Excel फ़ाइल अपलोड करें">
+          <span class="dz-icon" aria-hidden="true">📄</span>
+          <div class="dz-title">फ़ाइल यहाँ ड्रैग करें या क्लिक करें</div>
+          <div class="dz-hint">.xlsx · .xls · .csv · max 16 MB</div>
+        </div>
+        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+        <div class="dz-file" id="fileName" hidden></div>
+
+        <div class="info-line">
+          आवश्यक कॉलम: <b>phone</b> · वैकल्पिक: name, account_id, outstanding, interest, total_payable
+        </div>
+      </div>
+
+      <!-- Template card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>टेम्पलेट सेट करें</h3>
+            <p class="hint">Placeholder <code>{field}</code> के रूप में लिखें</p>
+          </div>
+          <div class="head-actions">
+            <select class="field mini" id="presetSelect" aria-label="टेम्पलेट प्रीसेट" style="width:170px">
+              <option value="">— प्रीसेट चुनें —</option>
+              <option value="ots_notice">OTS नोटिस</option>
+              <option value="payment_reminder">भुगतान रिमाइंडर</option>
+              <option value="final_offer">अंतिम अवसर</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <label class="lbl">Template Name
+            <input class="field" id="templateName" value="ots_notice" maxlength="512"
+                   autocomplete="off" spellcheck="false">
+          </label>
+          <label class="lbl">Language
+            <input class="field" id="language" value="hi" list="langList"
+                   autocomplete="off" spellcheck="false">
+            <datalist id="langList">
+              <option value="hi"></option>
+              <option value="en"></option>
+              <option value="en_US"></option>
+              <option value="hi_IN"></option>
+            </datalist>
+          </label>
+        </div>
+
+        <label class="lbl">Message Template
+          <textarea class="field" id="templateText" maxlength="4000" rows="5"
+                    spellcheck="false">नमस्ते {name}, आपका Account ID {account_id} है। बकाया: ₹{outstanding}, OTS ब्याज: ₹{interest}, Total Payable: ₹{total_payable}।</textarea>
+        </label>
+
+        <div class="ta-foot">
+          <span class="char-count" id="charCount">0 / 4000</span>
+          <button class="btn btn-ghost btn-xs" id="copyPreview" type="button">Preview कॉपी करें</button>
+        </div>
+
+        <div class="chips" id="chips" aria-label="उपलब्ध वेरिएबल"></div>
+
+        <div class="ph-box">
+          <div class="ph-title">Placeholder क्रम (Meta API को इसी क्रम में भेजा जाएगा)</div>
+          <div class="ph-list" id="phOrder"><span class="muted">कोई placeholder नहीं मिला</span></div>
+        </div>
+
+        <div class="prev-box">
+          <div class="ph-title">Live WhatsApp Preview</div>
+          <div class="wa-bubble empty" id="waPreview">पहले Excel अपलोड करें</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ RIGHT COLUMN ============ -->
+    <section class="col">
+
+      <!-- Send & progress card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Send &amp; Progress</h3>
+            <p class="hint">एक समय में एक ही ब्रॉडकास्ट चलेगा</p>
+          </div>
+          <div class="ring-wrap" title="प्रगति">
+            <svg class="ring" width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0d9488"/>
+                  <stop offset="55%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <circle class="track" cx="35" cy="35" r="26"/>
+              <circle class="val" id="ringVal" cx="35" cy="35" r="26"/>
+            </svg>
+            <div class="ring-pct" id="ringPct">0%</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="sendBtn" type="button" disabled>🚀 Broadcast भेजें</button>
+          <button class="btn btn-danger" id="cancelBtn" type="button" hidden>✕ रद्द करें</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">↺ रीसेट</button>
+        </div>
+
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat s-total">
+            <span class="s-label">Total</span>
+            <span class="s-val" id="statTotal">0</span>
+          </div>
+          <div class="stat s-sent">
+            <span class="s-label">Sent</span>
+            <span class="s-val" id="statSent">0</span>
+          </div>
+          <div class="stat s-fail">
+            <span class="s-label">Failed</span>
+            <span class="s-val" id="statFailed">0</span>
+          </div>
+          <div class="stat s-pct">
+            <span class="s-label">Progress</span>
+            <span class="s-val" id="statPct">0</span>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span id="currentLine">—</span>
+          <span class="eta" id="etaLine"></span>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-ghost" id="downloadBtn" href="#" hidden>⬇ Logs CSV डाउनलोड</a>
+          <span class="char-count" style="align-self:center">Tip: Ctrl + Enter → Send</span>
+        </div>
+      </div>
+
+      <!-- Excel preview card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Excel Preview</h3>
+            <p class="hint" id="tableCount">0 rows</p>
+          </div>
+          <div class="search-wrap">
+            <input class="field mini" id="searchInput" placeholder="खोजें..." autocomplete="off"
+                   aria-label="टेबल में खोजें">
+          </div>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+          <div class="empty">अभी कोई फ़ाइल अपलोड नहीं हुई</div>
+        </div>
+      </div>
+
+      <!-- Send logs card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Send Logs</h3>
+            <p class="hint">हर संदेश का परिणाम</p>
+          </div>
+          <div class="log-filters" id="logFilters">
+            <button class="fbtn active" type="button" data-filter="all">सभी <b id="cntAll">0</b></button>
+            <button class="fbtn" type="button" data-filter="ok">सफल <b id="cntOk">0</b></button>
+            <button class="fbtn" type="button" data-filter="fail">विफल <b id="cntFail">0</b></button>
+          </div>
+        </div>
+        <div class="log-list" id="logList">
+          <div class="empty">अभी कोई लॉग नहीं</div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Broadcast शुरू करें?</h3>
+    <p class="hint">नीचे दी गई जानकारी जाँच लें — भेजना शुरू होने के बाद रोका जा सकता है।</p>
+    <div id="confirmSummary"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">रद्द</button>
+      <button class="btn btn-primary" id="confirmSend" type="button">हाँ, भेजें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     Helpers
+     ========================================================= */
+  var $  = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* "{{" and "}}" built at runtime so Jinja never touches them */
+  var DB = '\u007b\u007b';
+  var DE = '\u007d\u007d';
+
+  var CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =========================================================
+     State
+     ========================================================= */
+  var state = {
+    rows: [],
+    columns: [],
+    filename: '',
+    count: 0,
+    search: '',
+    jobId: null,
+    polling: false,
+    pollTimer: null,
+    etaTimer: null,
+    startedAt: 0,
+    finished: false,
+    seen: {},
+    localLogs: [],
+    logFilter: 'all',
+    lastCurrent: 0,
+    lastTotal: 0,
+    lastStatus: 'idle'
+  };
+
+  /* =========================================================
+     Toast
+     ========================================================= */
+  function toast(msg, type) {
+    type = type || 'info';
+    var box = $('#toasts');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast ' + type;
+    var ico = type === 'ok' ? '✓' : type === 'err' ? '!' : 'i';
+    el.innerHTML =
+      '<div class="t-ico" aria-hidden="true">' + ico + '</div>' +
+      '<div class="t-msg">' + esc(msg) + '</div>' +
+      '<button class="t-x" type="button" aria-label="बंद करें">×</button>' +
+      '<div class="tbar" aria-hidden="true"></div>';
+
+    box.appendChild(el);
+
+    var dead = false;
+    function kill() {
+      if (dead) return;
+      dead = true;
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }
+    var x = el.querySelector('.t-x');
+    if (x) x.addEventListener('click', kill);
+    setTimeout(kill, 3400);
+  }
+
+  /* =========================================================
+     Ripple
+     ========================================================= */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.btn, .icon-btn') : null;
+    if (!btn) return;
+    if (REDUCED) return;
+    var r = btn.getBoundingClientRect();
+    var size = Math.max(r.width, r.height);
+    var span = document.createElement('span');
+    span.className = 'ripple';
+    span.style.width = size + 'px';
+    span.style.height = size + 'px';
+    span.style.left = (e.clientX - r.left - size / 2) + 'px';
+    span.style.top = (e.clientY - r.top - size / 2) + 'px';
+    btn.appendChild(span);
+    setTimeout(function () { if (span.parentNode) span.parentNode.removeChild(span); }, 640);
+  });
+
+  /* =========================================================
+     Particles
+     ========================================================= */
+  function initParticles() {
+    var box = $('#particles');
+    if (!box) return;
+    if (REDUCED) return;
+
+    var palette = ['#0d9488', '#7c3aed', '#f59e0b', '#0891b2', '#14b8a6', '#a78bfa', '#f472b6'];
+    var n = 28;
+
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var size = 2 + Math.random() * 4;
+      p.style.width = size.toFixed(1) + 'px';
+      p.style.height = size.toFixed(1) + 'px';
+      p.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      p.style.background = palette[i % palette.length];
+      p.style.animationDuration = (14 + Math.random() * 16).toFixed(1) + 's';
+      p.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      p.style.opacity = (0.22 + Math.random() * 0.45).toFixed(2);
+      p.style.setProperty('--drift', ((Math.random() * 80) - 40).toFixed(0) + 'px');
+      box.appendChild(p);
+    }
+  }
+
+  /* =========================================================
+     Theme
+     ========================================================= */
+  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+
+  function syncThemeIcon() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var b = $('#themeBtn');
+    if (!b) return;
+    b.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    b.title = dark ? 'लाइट मोड' : 'डार्क मोड';
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem('ots-theme'); } catch (e) { saved = null; }
+    var theme;
+    if (saved === 'dark' || saved === 'light') {
+      theme = saved;
+    } else {
+      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+    syncThemeIcon();
+  }
+
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ots-theme', next); } catch (e) {}
+    syncThemeIcon();
+  }
+
+  /* =========================================================
+     Steps
+     ========================================================= */
+  function setStep(n) {
+    $$('.step').forEach(function (el, i) {
+      var idx = i + 1;
+      el.classList.toggle('done', idx < n);
+      el.classList.toggle('active', idx === n);
+    });
+  }
+
+  /* =========================================================
+     Numbers
+     ========================================================= */
+  function animateNumber(el, to, dur) {
+    if (!el) return;
+    dur = dur || 600;
+    var from = Number(el.getAttribute('data-val') || 0);
+    to = Number(to || 0);
+    if (from === to) { el.textContent = String(to); return; }
+    el.setAttribute('data-val', String(to));
+    var t0 = performance.now();
+    function frame(t) {
+      var p = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = String(to);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* =========================================================
+     Template helpers
+     ========================================================= */
+  function placeholders(tpl) {
+    var out = [];
+    var re = /\{([a-zA-Z0-9_]+)\}/g;
+    var m;
+    while ((m = re.exec(tpl)) !== null) {
+      out.push(m[1]);
+    }
+    return out;
+  }
+
+  function renderTemplate(tpl, row) {
+    return String(tpl).replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, key) {
+      var v = row && row[key] !== undefined && row[key] !== null ? row[key] : '';
+      return String(v);
+    });
+  }
+
+  function insertPlaceholder(field) {
+    var ta = $('#templateText');
+    if (!ta) return;
+    var text = '{' + field + '}';
+    var start = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length;
+    var end = typeof ta.selectionEnd === 'number' ? ta.selectionEnd : ta.value.length;
+    ta.value = ta.value.slice(0, start) + text + ta.value.slice(end);
+    var pos = start + text.length;
+    ta.focus();
+    try { ta.setSelectionRange(pos, pos); } catch (e) {}
+    saveTemplate();
+    updatePreview();
+  }
+
+  /* =========================================================
+     Template persistence
+     ========================================================= */
+  function saveTemplate() {
+    try {
+      localStorage.setItem('ots-tpl', JSON.stringify({
+        name: $('#templateName').value,
+        lang: $('#language').value,
+        text: $('#templateText').value
+      }));
+    } catch (e) {}
+  }
+
+  function loadTemplate() {
+    try {
+      var raw = localStorage.getItem('ots-tpl');
+      if (!raw) return;
+      var t = JSON.parse(raw);
+      if (t && typeof t.name === 'string' && t.name.trim()) $('#templateName').value = t.name;
+      if (t && typeof t.lang === 'string' && t.lang.trim()) $('#language').value = t.lang;
+      if (t && typeof t.text === 'string' && t.text.trim()) $('#templateText').value = t.text;
+    } catch (e) {}
+  }
+
+  /* =========================================================
+     Preview
+     ========================================================= */
+  function updatePreview() {
+    var tpl = $('#templateText').value || '';
+    var ph = placeholders(tpl);
+
+    var orderBox = $('#phOrder');
+    if (!ph.length) {
+      orderBox.innerHTML = '<span class="muted">कोई placeholder नहीं मिला</span>';
+    } else {
+      var html = '';
+      for (var i = 0; i < ph.length; i++) {
+        html += '<span class="ph"><b>' + esc(DB + (i + 1) + DE) + '</b> → ' + esc(ph[i]) + '</span>';
+      }
+      orderBox.innerHTML = html;
+    }
+
+    var bubble = $('#waPreview');
+    if (state.rows.length) {
+      bubble.classList.remove('empty');
+      bubble.textContent = renderTemplate(tpl, state.rows[0]) || '—';
+    } else {
+      bubble.classList.add('empty');
+      bubble.textContent = 'पहले Excel अपलोड करें';
+    }
+
+    var cc = $('#charCount');
+    if (cc) cc.textContent = tpl.length + ' / 4000';
+
+    refreshSendEnabled();
+  }
+
+  function refreshSendEnabled() {
+    var btn = $('#sendBtn');
+    if (!btn) return false;
+    var ok = state.rows.length > 0 &&
+             $('#templateName').value.trim().length > 0 &&
+             $('#templateText').value.trim().length > 0;
+    btn.disabled = !ok || state.polling;
+    return ok;
+  }
+
+  /* =========================================================
+     Chips
+     ========================================================= */
+  function renderChips() {
+    var box = $('#chips');
+    if (!box) return;
+    var skip = /^(phone|number|mobile|whatsapp|phone_number)$/i;
+    var cols = state.columns.filter(function (c) { return !skip.test(String(c).trim()); });
+
+    if (!cols.length) {
+      box.innerHTML = '<span class="muted" style="font-size:12px">कोई अतिरिक्त कॉलम नहीं</span>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < cols.length; i++) {
+      html += '<button type="button" class="chip" data-field="' + esc(cols[i]) + '">' +
+              esc(cols[i]) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* =========================================================
+     Table
+     ========================================================= */
+  function renderTable() {
+    var wrap = $('#tableWrap');
+    if (!wrap) return;
+
+    var cols = state.columns;
+    if (!cols.length) {
+      wrap.innerHTML = '<div class="empty">अभी कोई फ़ाइल अपलोड नहीं हुई</div>';
+      return;
+    }
+
+    var q = (state.search || '').trim().toLowerCase();
+    var rows = state.rows.filter(function (r) {
+      if (!q) return true;
+      for (var i = 0; i < cols.length; i++) {
+        var v = r[cols[i]];
+        if (String(v === undefined || v === null ? '' : v).toLowerCase().indexOf(q) !== -1) return true;
+      }
+      return false;
+    });
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty">कोई मेल नहीं मिला</div>';
+    } else {
+      var html = '<table><thead><tr><th>#</th>';
+      for (var c = 0; c < cols.length; c++) html += '<th>' + esc(cols[c]) + '</th>';
+      html += '</tr></thead><tbody>';
+
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        html += '<tr><td class="muted">' + (i + 1) + '</td>';
+        for (var j = 0; j < cols.length; j++) {
+          var val = r[cols[j]];
+          html += '<td title="' + esc(val) + '">' + esc(val) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+    }
+
+    var tc = $('#tableCount');
+    if (tc) {
+      tc.textContent = rows.length + ' / ' + state.count + ' rows (preview में पहले ' +
+                       state.rows.length + ' दिख रहे हैं)';
+    }
+  }
+
+  /* =========================================================
+     Upload
+     ========================================================= */
+  var uploading = false;
+
+  function handleFile(file) {
+    if (!file || uploading) return;
+
+    if (!/\.(xlsx|xls|csv)$/i.test(file.name)) {
+      toast('सिर्फ़ .xlsx, .xls, .csv फ़ाइलें मान्य हैं', 'err');
+      return;
+    }
+    if (file.size > 16 * 1024 * 1024) {
+      toast('फ़ाइल 16 MB से बड़ी है', 'err');
+      return;
+    }
+
+    uploading = true;
+    var dz = $('#dropzone');
+    if (dz) dz.classList.add('loading');
+
+    var fd = new FormData();
+    fd.append('file', file);
+
+    fetch('/upload', {
+      method: 'POST',
+      headers: { 'X-CSRF-Token': CSRF },
+      body: fd
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (out) {
+        if (!out.ok) {
+          toast(out.data.error || out.data.message || 'अपलोड विफल', 'err');
+          return;
+        }
+
+        var d = out.data;
+        state.rows = Array.isArray(d.rows) ? d.rows : [];
+        state.columns = Array.isArray(d.columns) ? d.columns : [];
+        state.filename = d.filename || file.name;
+        state.count = Number(d.count || state.rows.length);
+        state.search = '';
+        var si = $('#searchInput');
+        if (si) si.value = '';
+
+        var fn = $('#fileName');
+        if (fn) {
+          fn.hidden = false;
+          fn.textContent = '✓ ' + state.filename + ' · ' + state.count + ' rows';
+        }
+
+        renderTable();
+        renderChips();
+        updatePreview();
+        setStep(2);
+
+        toast('फ़ाइल अपलोड हो गई — ' + state.count + ' consumers', 'ok');
+      })
+      .catch(function (e) {
+        toast('नेटवर्क त्रुटि: ' + (e && e.message ? e.message : 'unknown'), 'err');
+      })
+      .then(function () {
+        uploading = false;
+        if (dz) dz.classList.remove('loading');
+      });
+  }
+
+  /* =========================================================
+     Logs
+     ========================================================= */
+  function logKey(l) {
+    return String(l.row) + '|' + String(l.ts || '') + '|' + String(l.phone || '');
+  }
+
+  function matchesFilter(l) {
+    if (state.logFilter === 'ok') return !!l.ok;
+    if (state.logFilter === 'fail') return !l.ok;
+    return true;
+  }
+
+  function logNode(l, animate) {
+    var el = document.createElement('div');
+    el.className = 'log-item' + (animate ? '' : ' no-anim');
+
+    var ok = !!l.ok;
+    var html =
+      '<div class="log-badge ' + (ok ? 'log-ok' : 'log-fail') + '" aria-hidden="true">' +
+        (ok ? '✓' : '✕') +
+      '</div>' +
+      '<div class="log-body">' +
+        '<div class="log-top">' +
+          '<span class="log-name">' + esc(l.name || '—') + '</span>' +
+          '<span class="log-meta">#' + esc(l.row) + ' · ' + esc(l.phone || '') +
+            (l.ts ? ' · ' + esc(l.ts) : '') + '</span>' +
+        '</div>' +
+        (l.preview ? '<div class="log-preview">' + esc(l.preview) + '</div>' : '') +
+        (l.message ? '<div class="log-msg">' + esc(l.message) + '</div>' : '') +
+      '</div>';
+
+    el.innerHTML = html;
+    return el;
+  }
+
+  function updateLogCounters() {
+    var all = state.localLogs.length;
+    var ok = 0;
+    for (var i = 0; i < all; i++) if (state.localLogs[i].ok) ok++;
+    var ca = $('#cntAll'), co = $('#cntOk'), cf = $('#cntFail');
+    if (ca) ca.textContent = String(all);
+    if (co) co.textContent = String(ok);
+    if (cf) cf.textContent = String(all - ok);
+  }
+
+  function renderLogsView() {
+    var box = $('#logList');
+    if (!box) return;
+    box.innerHTML = '';
+
+    var shown = state.localLogs.filter(matchesFilter);
+    if (!shown.length) {
+      box.innerHTML = '<div class="empty">कोई लॉग नहीं</div>';
+      return;
+    }
+    for (var i = 0; i < shown.length; i++) {
+      box.appendChild(logNode(shown[i], false));
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function syncLogs(serverLogs) {
+    var box = $('#logList');
+    if (!box || !Array.isArray(serverLogs)) return;
+
+    var appended = false;
+
+    /* clear the "no logs yet" placeholder */
+    var emptyEl = box.querySelector('.empty');
+    if (emptyEl && serverLogs.length) {
+      box.removeChild(emptyEl);
+    }
+
+    for (var i = 0; i < serverLogs.length; i++) {
+      var l = serverLogs[i];
+      var k = logKey(l);
+      if (state.seen[k]) continue;
+      state.seen[k] = true;
+      state.localLogs.push(l);
+
+      if (matchesFilter(l)) {
+        box.appendChild(logNode(l, true));
+        appended = true;
+      }
+    }
+
+    if (appended) box.scrollTop = box.scrollHeight;
+    updateLogCounters();
+  }
+
+  /* =========================================================
+     Progress
+     ========================================================= */
+  function setProgress(pct) {
+    pct = Math.max(0, Math.min(100, Number(pct) || 0));
+
+    var fill = $('#progressFill');
+    if (fill) fill.style.width = pct + '%';
+
+    var bar = $('#progressBar');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+    var C = 2 * Math.PI * 26;
+    var val = $('#ringVal');
+    if (val) {
+      val.style.strokeDasharray = C.toFixed(2);
+      val.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(2);
+    }
+
+    var rp = $('#ringPct');
+    if (rp) rp.textContent = pct + '%';
+  }
+
+  function resetStats(total) {
+    var ids = ['#statTotal', '#statSent', '#statFailed', '#statPct'];
+    for (var i = 0; i < ids.length; i++) {
+      var e = $(ids[i]);
+      if (e) { e.setAttribute('data-val', '0'); e.textContent = '0'; }
+    }
+    setProgress(0);
+
+    var cur = $('#currentLine');
+    if (cur) cur.textContent = '—';
+    var eta = $('#etaLine');
+    if (eta) eta.textContent = '';
+
+    if (total) {
+      var t = $('#statTotal');
+      if (t) { t.setAttribute('data-val', String(total)); t.textContent = String(total); }
+    }
+  }
+
+  function fmtSec(s) {
+    s = Math.max(0, Math.round(s));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m > 0 ? (m + 'm ' + r + 's') : (r + 's');
+  }
+
+  function etaTick() {
+    var el = $('#etaLine');
+    if (!el) return;
+    if (state.lastStatus !== 'running' || !state.startedAt) { el.textContent = ''; return; }
+
+    var elapsed = (Date.now() - state.startedAt) / 1000;
+    var parts = ['समय: ' + fmtSec(elapsed)];
+
+    if (state.lastCurrent > 0 && state.lastTotal > state.lastCurrent) {
+      var per = elapsed / state.lastCurrent;
+      parts.push('बाकी ~' + fmtSec(per * (state.lastTotal - state.lastCurrent)));
+    }
+    el.textContent = parts.join(' · ');
+  }
+
+  function applyProgress(d) {
+    var total = Number(d.total || 0);
+    var sent = Number(d.sent || 0);
+    var failed = Number(d.failed || 0);
+    var current = Number(d.current || 0);
+
+    var done = sent + failed;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    animateNumber($('#statTotal'), total);
+    animateNumber($('#statSent'), sent);
+    animateNumber($('#statFailed'), failed);
+    animateNumber($('#statPct'), pct);
+    setProgress(pct);
+
+    state.lastCurrent = current;
+    state.lastTotal = total;
+    state.lastStatus = d.status || 'running';
+
+    var cur = $('#currentLine');
+    if (cur) {
+      var nm = d.current_name ? String(d.current_name) : '';
+      if (nm) {
+        cur.textContent = 'अभी भेज रहे हैं: ' + nm + ' (' + current + '/' + total + ')';
+      } else if (d.status === 'running') {
+        cur.textContent = 'तैयारी हो रही है...';
+      } else {
+        cur.textContent = '—';
+      }
+    }
+
+    if (Array.isArray(d.logs)) syncLogs(d.logs);
+    etaTick();
+
+    if (d.status === 'completed' || d.status === 'cancelled' || d.status === 'failed') {
+      finishJob(d);
+    }
+  }
+
+  function pollProgress() {
+    if (!state.jobId) return;
+    fetch('/progress/' + encodeURIComponent(state.jobId), {
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function (d) {
+        if (d) applyProgress(d);
+      })
+      .catch(function () { /* transient network error — ignore */ });
+  }
+
+  function startPolling() {
+    state.polling = true;
+    if (state.pollTimer) clearInterval(state.pollTimer);
+    if (state.etaTimer) clearInterval(state.etaTimer);
+    state.pollTimer = setInterval(pollProgress, 800);
+    state.etaTimer = setInterval(etaTick, 500);
+    refreshSendEnabled();
+  }
+
+  function stopPolling() {
+    state.polling = false;
+    if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    if (state.etaTimer) { clearInterval(state.etaTimer); state.etaTimer = null; }
+  }
+
+  function finishJob(d) {
+    if (state.finished) return;
+    state.finished = true;
+
+    stopPolling();
+    state.lastStatus = d.status || 'done';
+
+    var cancelBtn = $('#cancelBtn');
+    if (cancelBtn) cancelBtn.hidden = true;
+
+    var eta = $('#etaLine');
+    if (eta) eta.textContent = '';
+
+    var cur = $('#currentLine');
+    if (cur) cur.textContent = '—';
+
+    setStep(5);
+
+    if (d.log_file) {
+      var a = $('#downloadBtn');
+      if (a) {
+        a.hidden = false;
+        a.href = '/download/' + encodeURIComponent(d.log_file);
+      }
+    }
+
+    if (d.status === 'completed') {
+      setProgress(100);
+      fireConfetti();
+      toast('Broadcast पूरा! ' + (d.sent || 0) + ' भेजे, ' + (d.failed || 0) + ' विफल', 'ok');
+    } else if (d.status === 'cancelled') {
+      toast('Broadcast रद्द किया गया', 'info');
+    } else {
+      toast('Broadcast विफल: ' + (d.error || 'अज्ञात त्रुटि'), 'err');
+    }
+
+    refreshSendEnabled();
+  }
+
+  /* =========================================================
+     Send
+     ========================================================= */
+  function summaryRow(label, value) {
+    return '<div class="sum-row">' +
+             '<span class="sum-label">' + esc(label) + '</span>' +
+             '<span class="sum-value">' + esc(value) + '</span>' +
+           '</div>';
+  }
+
+  function openConfirm() {
+    if (!refreshSendEnabled()) {
+      toast('पहले Excel अपलोड करें और टेम्पलेट भरें', 'err');
+      return;
+    }
+
+    var name = $('#templateName').value.trim();
+    var lang = $('#language').value.trim() || 'hi';
+    var tpl = $('#templateText').value;
+    var ph = placeholders(tpl);
+
+    var first = '';
+    if (state.rows.length) first = renderTemplate(tpl, state.rows[0]);
+    if (first.length > 260) first = first.slice(0, 260) + '…';
+
+    var html =
+      summaryRow('कुल प्राप्तकर्ता', String(state.count || state.rows.length)) +
+      summaryRow('Template', name + ' (' + lang + ')') +
+      summaryRow('Placeholders', ph.length + (ph.length ? ' → ' + ph.join(', ') : '')) +
+      summaryRow('पहला preview', first || '—');
+
+    var box = $('#confirmSummary');
+    if (box) box.innerHTML = html;
+
+    var modal = $('#confirmModal');
+    if (modal) modal.hidden = false;
+  }
+
+  function closeConfirm() {
+    var modal = $('#confirmModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function startSend() {
+    closeConfirm();
+
+    var payload = {
+      template_name: $('#templateName').value.trim(),
+      language: ($('#language').value.trim() || 'hi'),
+      message_template: $('#templateText').value
+    };
+
+    var sendBtn = $('#sendBtn');
+    if (sendBtn) sendBtn.disabled = true;
+
+    fetch('/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': CSRF
+      },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      })
+      .then(function (out) {
+        if (!out.ok) {
+          var msg = out.data.error || out.data.message || 'Broadcast शुरू नहीं हो सका';
+          if (out.status === 409) msg = 'एक ब्रॉडकास्ट पहले से चल रहा है — पहले उसे पूरा होने दें';
+          toast(msg, 'err');
+          refreshSendEnabled();
+          return;
+        }
+
+        var d = out.data;
+        state.jobId = d.job_id;
+        state.total = Number(d.total || state.count || 0);
+        state.startedAt = Date.now();
+        state.finished = false;
+        state.lastStatus = 'running';
+        state.lastCurrent = 0;
+        state.lastTotal = state.total;
+        state.seen = {};
+        state.localLogs = [];
+
+        var logBox = $('#logList');
+        if (logBox) logBox.innerHTML = '<div class="empty">लॉग आ रहे हैं...</div>';
+
+        updateLogCounters();
+        resetStats(state.total);
+
+        var cancelBtn = $('#cancelBtn');
+        if (cancelBtn) cancelBtn.hidden = false;
+
+        var dl = $('#downloadBtn');
+        if (dl) dl.hidden = true;
+
+        setStep(4);
+        startPolling();
+
+        toast('Broadcast शुरू — ' + state.total + ' संदेश', 'info');
+      })
+      .catch(function (e) {
+        toast('नेटवर्क त्रुटि: ' + (e && e.message ? e.message : 'unknown'), 'err');
+        refreshSendEnabled();
+      });
+  }
+
+  function cancelSend() {
+    if (!state.jobId) return;
+    fetch('/cancel/' + encodeURIComponent(state.jobId), {
+      method: 'POST',
+      headers: { 'X-CSRF-Token': CSRF }
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: res.ok, data: d };
+        });
+      })
+      .then(function (out) {
+        if (!out.ok) {
+          toast(out.data.error || 'रद्द नहीं हो सका', 'err');
+          return;
+        }
+        toast('रद्द करने का अनुरोध भेजा गया...', 'info');
+      })
+      .catch(function () { toast('नेटवर्क त्रुटि', 'err'); });
+  }
+
+  function resetAll() {
+    stopPolling();
+
+    state.rows = [];
+    state.columns = [];
+    state.filename = '';
+    state.count = 0;
+    state.search = '';
+    state.jobId = null;
+    state.finished = false;
+    state.seen = {};
+    state.localLogs = [];
+    state.lastStatus = 'idle';
+    state.lastCurrent = 0;
+    state.lastTotal = 0;
+
+    var logBox = $('#logList');
+    if (logBox) logBox.innerHTML = '<div class="empty">अभी कोई लॉग नहीं</div>';
+
+    var tableWrap = $('#tableWrap');
+    if (tableWrap) tableWrap.innerHTML = '<div class="empty">अभी कोई फ़ाइल अपलोड नहीं हुई</div>';
+
+    var chips = $('#chips');
+    if (chips) chips.innerHTML = '';
+
+    var fn = $('#fileName');
+    if (fn) { fn.hidden = true; fn.textContent = ''; }
+
+    var fi = $('#fileInput');
+    if (fi) fi.value = '';
+
+    var si = $('#searchInput');
+    if (si) si.value = '';
+
+    var tc = $('#tableCount');
+    if (tc) tc.textContent = '0 rows';
+
+    var cancelBtn = $('#cancelBtn');
+    if (cancelBtn) cancelBtn.hidden = true;
+
+    var dl = $('#downloadBtn');
+    if (dl) dl.hidden = true;
+
+    resetStats(0);
+    updateLogCounters();
+    setStep(1);
+    updatePreview();
+    toast('रीसेट हो गया', 'info');
+  }
+
+  /* =========================================================
+     Confetti
+     ========================================================= */
+  function fireConfetti() {
+    if (REDUCED) return;
+    var layer = $('#confettiLayer');
+    if (!layer) return;
+
+    var colors = ['#0d9488', '#7c3aed', '#f59e0b', '#0891b2', '#14b8a6', '#a78bfa', '#f472b6'];
+
+    for (var i = 0; i < 90; i++) {
+      var d = document.createElement('i');
+      d.className = 'confetti';
+      var size = 6 + Math.random() * 8;
+      d.style.width = size.toFixed(1) + 'px';
+      d.style.height = (size * (0.55 + Math.random() * 0.9)).toFixed(1) + 'px';
+      d.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      d.style.background = colors[i % colors.length];
+      d.style.animationDuration = (2 + Math.random() * 2.5).toFixed(2) + 's';
+      d.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+      layer.appendChild(d);
+
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 5400);
+      })(d);
+    }
+  }
+
+  /* =========================================================
+     Health check
+     ========================================================= */
+  function checkHealth() {
+    fetch('/healthz', { headers: { 'Accept': 'application/json' } })
+      .then(function (res) { return res.json(); })
+      .then(function (d) {
+        var badge = $('#apiBadge');
+        var txt = $('#apiBadgeText');
+        if (!badge || !txt) return;
+
+        if (d && d.api_configured) {
+          badge.classList.remove('warn');
+          txt.textContent = 'LIVE API';
+        } else {
+          badge.classList.add('warn');
+          txt.textContent = 'API NOT SET';
+          toast('WhatsApp API credentials सेट नहीं हैं — /send 400 देगा', 'err');
+        }
+
+        if (d && d.templates_ok === false) {
+          toast('templates/ फ़ोल्डर में फ़ाइलें गायब हैं', 'err');
+        }
+      })
+      .catch(function () { /* ignore */ });
+  }
+
+  /* =========================================================
+     Presets
+     ========================================================= */
+  var PRESETS = {
+    ots_notice: {
+      name: 'ots_notice',
+      text: 'नमस्ते {name}, आपका Account ID {account_id} है। बकाया: ₹{outstanding}, OTS ब्याज: ₹{interest}, Total Payable: ₹{total_payable}।'
+    },
+    payment_reminder: {
+      name: 'payment_reminder',
+      text: 'प्रिय {name}, आपके खाते {account_id} पर ₹{total_payable} का भुगतान लंबित है। कृपया शीघ्र भुगतान करें।'
+    },
+    final_offer: {
+      name: 'final_offer',
+      text: 'नमस्ते {name}, OTS योजना के तहत आपका अंतिम भुगतान ₹{total_payable} है। यह अवसर सीमित समय के लिए है।'
+    }
+  };
+
+  /* =========================================================
+     Event binding
+     ========================================================= */
+  function bindEvents() {
+    /* theme */
+    var tb = $('#themeBtn');
+    if (tb) tb.addEventListener('click', toggleTheme);
+
+    /* dropzone */
+    var dz = $('#dropzone');
+    var fi = $('#fileInput');
+
+    if (dz && fi) {
+      dz.addEventListener('click', function () { fi.click(); });
+      dz.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); }
+      });
+      fi.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (f) handleFile(f);
+        e.target.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        dz.addEventListener(ev, function (e) {
+          e.preventDefault(); e.stopPropagation();
+          dz.classList.add('drag');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        dz.addEventListener(ev, function (e) {
+          e.preventDefault(); e.stopPropagation();
+          dz.classList.remove('drag');
+        });
+      });
+      dz.addEventListener('drop', function (e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleFile(f);
+      });
+    }
+
+    /* block page-wide drop navigation */
+    ['dragover', 'drop'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { e.preventDefault(); });
+    });
+
+    /* template inputs */
+    ['#templateName', '#language', '#templateText'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        saveTemplate();
+        updatePreview();
+      });
+    });
+
+    /* preset select */
+    var ps = $('#presetSelect');
+    if (ps) {
+      ps.addEventListener('change', function () {
+        var key = ps.value;
+        if (!key || !PRESETS[key]) return;
+        var p = PRESETS[key];
+        $('#templateName').value = p.name;
+        $('#templateText').value = p.text;
+        saveTemplate();
+        updatePreview();
+        toast('प्रीसेट लागू: ' + p.name, 'info');
+        ps.value = '';
+      });
+    }
+
+    /* chips */
+    var chips = $('#chips');
+    if (chips) {
+      chips.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.chip') : null;
+        if (!b) return;
+        insertPlaceholder(b.getAttribute('data-field'));
+      });
+    }
+
+    /* copy preview */
+    var cp = $('#copyPreview');
+    if (cp) {
+      cp.addEventListener('click', function () {
+        var txt = $('#waPreview').textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt)
+            .then(function () { toast('Preview कॉपी हो गया', 'ok'); })
+            .catch(function () { toast('कॉपी नहीं हो सका', 'err'); });
+        } else {
+          toast('क्लिपबोर्ड उपलब्ध नहीं', 'err');
+        }
+      });
+    }
+
+    /* table search */
+    var si = $('#searchInput');
+    if (si) {
+      si.addEventListener('input', function () {
+        state.search = si.value;
+        renderTable();
+      });
+    }
+
+    /* send / cancel / reset */
+    var sb = $('#sendBtn');
+    if (sb) sb.addEventListener('click', openConfirm);
+
+    var cb = $('#cancelBtn');
+    if (cb) cb.addEventListener('click', cancelSend);
+
+    var rb = $('#resetBtn');
+    if (rb) rb.addEventListener('click', resetAll);
+
+    /* confirm modal */
+    var cs = $('#confirmSend');
+    if (cs) cs.addEventListener('click', startSend);
+
+    var cc = $('#confirmCancel');
+    if (cc) cc.addEventListener('click', closeConfirm);
+
+    var modal = $('#confirmModal');
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeConfirm();
+      });
+    }
+
+    /* log filters */
+    var lf = $('#logFilters');
+    if (lf) {
+      lf.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.fbtn') : null;
+        if (!b) return;
+        state.logFilter = b.getAttribute('data-filter') || 'all';
+        $$('.fbtn').forEach(function (x) {
+          x.classList.toggle('active', x === b);
+        });
+        renderLogsView();
+      });
+    }
+
+    /* keyboard shortcuts */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var m = $('#confirmModal');
+        if (m && !m.hidden) closeConfirm();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        var ta = $('#templateText');
+        var send = $('#sendBtn');
+        if (ta && document.activeElement === ta && send && !send.disabled) {
+          e.preventDefault();
+          openConfirm();
+        }
+      }
+    });
+  }
+
+  /* =========================================================
+     Init
+     ========================================================= */
+  function init() {
+    initParticles();
+    initTheme();
+    loadTemplate();
+    bindEvents();
+
+    setStep(1);
+    resetStats(0);
+    updateLogCounters();
+    updatePreview();
+
+    var tableWrap = $('#tableWrap');
+    if (tableWrap && !tableWrap.querySelector('table')) {
+      tableWrap.innerHTML = '<div class="empty">अभी कोई फ़ाइल अपलोड नहीं हुई</div>';
+    }
+
+    checkHealth();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

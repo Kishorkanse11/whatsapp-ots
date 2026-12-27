@@ -1,0 +1,384 @@
+2026-12-27 12:01:49,636 [ERROR] ots: Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 292, in login
+    if isinstance(e, HTTPException):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 12:02:10,526 [ERROR] ots: Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 292, in login
+    if isinstance(e, HTTPException):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:02:34,044 [WARNING] ots: SECRET_KEY missing/placeholder — using random (sessions break on restart)
+2026-12-27 14:02:34,048 [WARNING] ots: ==============================================================
+2026-12-27 14:02:34,048 [WARNING] ots: SETUP ISSUES:
+2026-12-27 14:02:34,049 [WARNING] ots:   ⚠ Missing template file: templates\login.html
+2026-12-27 14:02:34,049 [WARNING] ots:   ⚠ WHATSAPP_TOKEN not set — sends will fail
+2026-12-27 14:02:34,050 [WARNING] ots:   ⚠ WHATSAPP_PHONE_NUMBER_ID not set — sends will fail
+2026-12-27 14:02:34,051 [WARNING] ots:   ⚠ SECRET_KEY not set (sessions will break on restart)
+2026-12-27 14:02:34,051 [WARNING] ots: ==============================================================
+2026-12-27 14:02:42,167 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:03:49,250 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:03:49,898 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:03:51,072 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:04:00,101 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:04:00,952 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:04:11,767 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:04:20,650 [ERROR] ots: Unhandled exception on GET /login
+Traceback (most recent call last):
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "F:\whatsapp automation\app.py", line 458, in login
+    return render_template("login.html", csrf_token=csrf_token)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kishor\AppData\Roaming\Python\Python313\site-packages\flask\templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: login.html
+2026-12-27 14:08:11,771 [WARNING] ots: SECRET_KEY missing/placeholder — using random (sessions break on restart)
+2026-12-27 14:08:11,776 [WARNING] ots: ==============================================================
+2026-12-27 14:08:11,777 [WARNING] ots: SETUP ISSUES:
+2026-12-27 14:08:11,778 [WARNING] ots:   ⚠ WHATSAPP_TOKEN not set — sends will fail
+2026-12-27 14:08:11,779 [WARNING] ots:   ⚠ WHATSAPP_PHONE_NUMBER_ID not set — sends will fail
+2026-12-27 14:08:11,780 [WARNING] ots:   ⚠ SECRET_KEY not set (sessions break on restart)
+2026-12-27 14:08:11,781 [WARNING] ots: ==============================================================
+2026-12-27 14:32:03,927 [INFO] ots: ✓ Setup validated
+2026-12-27 14:32:04,025 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.44.221.79:5000
+2026-12-27 14:32:04,025 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-27 14:32:04,053 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-12-27 14:32:07,051 [INFO] ots: ✓ Setup validated
+2026-12-27 14:32:07,110 [WARNING] werkzeug:  * Debugger is active!
+2026-12-27 14:32:07,125 [INFO] werkzeug:  * Debugger PIN: 192-136-495
+2026-12-27 14:32:14,839 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:14] "[32mGET / HTTP/1.1[0m" 302 -
+2026-12-27 14:32:14,881 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:14] "GET /login HTTP/1.1" 200 -
+2026-12-27 14:32:37,123 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:37] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-27 14:32:56,338 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:56] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-12-27 14:32:56,423 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:56] "GET / HTTP/1.1" 200 -
+2026-12-27 14:32:56,498 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:32:56] "GET /healthz HTTP/1.1" 200 -
+2026-12-27 14:33:15,287 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:33:15] "GET /login HTTP/1.1" 200 -
+2026-12-27 14:34:28,817 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:34:28] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-12-27 14:34:28,903 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:34:28] "GET / HTTP/1.1" 200 -
+2026-12-27 14:34:29,136 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:34:29] "GET /healthz HTTP/1.1" 200 -
+2026-12-27 14:36:45,229 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:36:45] "[31m[1mPOST /upload HTTP/1.1[0m" 400 -
+2026-12-27 14:38:31,828 [INFO] ots: Uploaded customer_accounts.xlsx: 4 rows, phone column=phone
+2026-12-27 14:38:31,845 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:31] "POST /upload HTTP/1.1" 200 -
+2026-12-27 14:38:55,862 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:55] "POST /send HTTP/1.1" 200 -
+2026-12-27 14:38:56,780 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:56] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:38:57,549 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:57] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:38:58,328 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:58] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:38:59,145 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:59] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:38:59,942 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:38:59] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:00,733 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:00] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:01,548 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:01] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:02,333 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:02] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:03,141 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:03] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:03,947 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:03] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:04,742 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:04] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:05,534 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:05] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:06,337 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:06] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:39:07,141 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:39:07] "GET /progress/1a035debb3bb HTTP/1.1" 200 -
+2026-12-27 14:40:20,382 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:20] "GET / HTTP/1.1" 200 -
+2026-12-27 14:40:20,531 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:20] "GET /healthz HTTP/1.1" 200 -
+2026-12-27 14:40:28,247 [INFO] ots: Uploaded customer_accounts.xlsx: 4 rows, phone column=phone
+2026-12-27 14:40:28,250 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:28] "POST /upload HTTP/1.1" 200 -
+2026-12-27 14:40:33,346 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:33] "POST /send HTTP/1.1" 200 -
+2026-12-27 14:40:34,185 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:34] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:34,990 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:34] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:35,777 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:35] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:36,575 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:36] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:37,404 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:37] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:38,175 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:38] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:38,973 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:38] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:39,790 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:39] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:40,574 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:40] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:40:41,395 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:40:41] "GET /progress/c251b6279250 HTTP/1.1" 200 -
+2026-12-27 14:41:00,783 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:41:00] "GET / HTTP/1.1" 200 -
+2026-12-27 14:41:00,885 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:41:00] "GET /healthz HTTP/1.1" 200 -
+2026-12-27 14:41:48,100 [INFO] ots: Uploaded customer_accounts.xlsx: 4 rows, phone column=phone
+2026-12-27 14:41:48,168 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:41:48] "POST /upload HTTP/1.1" 200 -
+2026-12-27 14:42:41,408 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:41] "POST /send HTTP/1.1" 200 -
+2026-12-27 14:42:42,257 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:42] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:43,049 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:43] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:43,843 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:43] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:44,659 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:44] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:45,462 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:45] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:46,260 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:46] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:47,073 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:47] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:47,853 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:47] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 14:42:48,844 [INFO] werkzeug: 127.0.0.1 - - [27/Dec/2026 14:42:48] "GET /progress/63394bcd1d13 HTTP/1.1" 200 -
+2026-12-27 15:29:07,529 [INFO] werkzeug:  * Detected change in 'F:\\whatsapp automation\\app.py', reloading
+2026-12-27 15:29:11,074 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-12-27 15:29:24,575 [INFO] ots: ✓ Setup validated
+2026-12-27 15:29:24,770 [WARNING] werkzeug:  * Debugger is active!
+2026-12-27 15:29:24,822 [INFO] werkzeug:  * Debugger PIN: 192-136-495
+2026-12-27 16:47:15,898 [INFO] werkzeug:  * Detected change in 'F:\\whatsapp automation\\app.py', reloading
+2026-12-27 16:47:27,674 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-12-27 16:47:42,321 [INFO] ots: ✓ Setup validated
+2026-12-27 16:47:42,545 [WARNING] werkzeug:  * Debugger is active!
+2026-12-27 16:47:42,610 [INFO] werkzeug:  * Debugger PIN: 192-136-495
+2026-12-27 18:17:36,374 [INFO] werkzeug:  * Detected change in 'F:\\whatsapp automation\\app.py', reloading
+2026-12-27 18:17:41,254 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-12-27 18:18:10,754 [INFO] ots: ✓ Setup validated
+2026-12-27 18:18:10,978 [WARNING] werkzeug:  * Debugger is active!
+2026-12-27 18:18:11,032 [INFO] werkzeug:  * Debugger PIN: 192-136-495
+2026-12-27 20:06:03,809 [INFO] werkzeug:  * Detected change in 'F:\\whatsapp automation\\app.py', reloading
+2026-12-27 20:06:22,689 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-12-27 20:06:35,129 [INFO] ots: ✓ Setup validated
+2026-12-27 20:06:35,388 [WARNING] werkzeug:  * Debugger is active!
+2026-12-27 20:06:35,470 [INFO] werkzeug:  * Debugger PIN: 192-136-495
